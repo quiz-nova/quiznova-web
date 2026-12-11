@@ -42,7 +42,6 @@ import {
       <p class="review-question__text">{{ essay().questionText }}</p>
 
       <div class="review-question__answers">
-        <!-- Student's Response -->
         <div class="review-answer review-answer--student">
           <p class="review-answer__label"><i class="fa-solid fa-pen-nib"></i> Your response</p>
           <blockquote class="review-answer__value">
@@ -50,7 +49,6 @@ import {
           </blockquote>
         </div>
 
-        <!-- Reference Answer -->
         @if (essay().answerReference) {
           <div class="review-answer review-answer--reference">
             <p class="review-answer__label">
@@ -60,7 +58,6 @@ import {
           </div>
         }
 
-        <!-- Instructor Feedback -->
         @if (essayAnswer().feedback) {
           <div class="review-answer review-answer--feedback">
             <p class="review-answer__label">

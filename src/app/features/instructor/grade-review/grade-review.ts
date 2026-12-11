@@ -33,7 +33,6 @@ import { NoAnswer } from './ui/no-answer/no-answer';
   ],
   template: `
     <section class="page">
-      <!-- ── Back nav ── -->
       <nav class="back-nav" aria-label="Breadcrumb">
         <p-button
           [outlined]="true"
@@ -55,7 +54,6 @@ import { NoAnswer } from './ui/no-answer/no-answer';
           <p>Failed to load this attempt.</p>
         </qn-operation-failed>
       } @else if (attempt()) {
-        <!-- ── Header card ── -->
         <header class="attempt-header">
           <div class="header-main">
             <div
@@ -81,13 +79,11 @@ import { NoAnswer } from './ui/no-answer/no-answer';
           </div>
         </header>
 
-        <!-- ── Question list ── -->
         <ol class="question-list" aria-label="Quiz questions">
           @for (question of orderedQuestions(); track question.id; let i = $index) {
             @let answer = answerByQuestionId()[question.id];
 
             <li class="question-card">
-              <!-- Question header -->
               <div class="question-header">
                 <span class="q-number">Q{{ i + 1 }}</span>
                 <span class="q-marks-badge"

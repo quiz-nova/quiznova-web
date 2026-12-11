@@ -2,8 +2,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live_Demo-quiznova.dev-00b4d8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://quiznova.dev)
 
-**Live Application:** [quiznova.dev](https://quiznova.dev) _(Fallback mirror:
-[GitHub Pages](https://moamenelbarqy.github.io/quiz-nova/))_
+**Live Application:** [quiznova.dev](https://quiznova.dev) _(Fallback mirror: [GitHub Pages](https://quiz-nova.github.io/quiznova-web/))_
 
 Frontend Single Page Application (SPA) for the **QuizNova** assessment platform,
 built by [Moamen Elbarky](https://github.com/moamenelbarky) with **Angular 21**,
@@ -86,9 +85,12 @@ flowchart LR
 quiznova-web/
 ├── .github/
 │   └── workflows/
-│       ├── ci.yml                 # Lint, Unit Test, Coverage & Build Gates
-│       ├── deploy-gh-pages.yml    # Production Deployment to GitHub Pages
-│       └── deploy-preview.yml     # Dev & Staging Deployment to Azure Container Apps
+│       ├── ci.yml                     # Lint, Unit Test, Coverage & Build Gates
+│       ├── codeql.yml                 # CodeQL Static Analysis
+│       ├── dependabot-auto-merge.yml  # Automated Dependabot PR Merging
+│       ├── deploy-gh-pages.yml        # Production Deployment to GitHub Pages
+│       ├── deploy-preview.yml         # Dev & Staging Deployment to Azure Container Apps
+│       └── terraform.yml              # Terraform Format, Validate & Checkov Gates
 ├── e2e/                           # Playwright E2E and Accessibility tests
 ├── public/                        # Static assets and i18n translation files
 ├── src/

@@ -45,10 +45,8 @@ import { PendingGradesStats } from './ui/pending-grades-stats/pending-grades-sta
           <p>Failed to load pending grades. Please try again.</p>
         </qn-operation-failed>
       } @else {
-        <!-- Stats row -->
         <qn-pending-grades-stats [stats]="stats()" />
 
-        <!-- Pending list -->
         @if (pendingList().length === 0) {
           <qn-no-pending-grades />
         } @else {
@@ -70,7 +68,6 @@ import { PendingGradesStats } from './ui/pending-grades-stats/pending-grades-sta
                 tabindex="0"
                 role="button"
               >
-                <!-- Avatar + Student Name -->
                 <div class="student-cell">
                   <div class="avatar" aria-hidden="true">
                     {{ initials(item.studentName) }}
@@ -80,7 +77,6 @@ import { PendingGradesStats } from './ui/pending-grades-stats/pending-grades-sta
                   </div>
                 </div>
 
-                <!-- Quiz / Course -->
                 <div class="quiz-cell">
                   <p class="quiz-title">{{ item.quizTitle }}</p>
                   <p class="course-name">
@@ -89,14 +85,12 @@ import { PendingGradesStats } from './ui/pending-grades-stats/pending-grades-sta
                   </p>
                 </div>
 
-                <!-- Submitted At -->
                 <div class="date-cell">
                   <time [attr.datetime]="item.submittedAt">{{
                     item.submittedAt | date: 'short'
                   }}</time>
                 </div>
 
-                <!-- Badge -->
                 <div class="badge-cell">
                   <span class="pending-badge">
                     {{ item.ungradedCount }}
@@ -104,14 +98,12 @@ import { PendingGradesStats } from './ui/pending-grades-stats/pending-grades-sta
                   </span>
                 </div>
 
-                <!-- Arrow -->
                 <div class="arrow-cell" aria-hidden="true">
                   <i class="fa-solid fa-chevron-right"></i>
                 </div>
               </article>
             }
 
-            <!-- Pagination Row -->
             <div class="pagination-row">
               <p class="page-info">
                 Page {{ pendingResource.value()?.pageNumber ?? 1 }} of

@@ -28,7 +28,6 @@ import { CustomValidators } from '@shared/validators/custom-validators';
   imports: [ReactiveFormsModule, FieldError],
   template: `
     <div class="essay-section">
-      <!-- Student response box -->
       <div class="student-response">
         <p class="response-label">
           <i class="fa-solid fa-pen-nib"></i>
@@ -39,14 +38,12 @@ import { CustomValidators } from '@shared/validators/custom-validators';
         </blockquote>
       </div>
 
-      <!-- Grading form -->
       <form
         class="grade-form"
         [formGroup]="form"
         [id]="'grade-form-' + essayAnswer().answerId"
         (ngSubmit)="submitGrade()"
       >
-        <!-- Score -->
         <div class="field-group">
           <label class="field-label" [for]="'score-' + essayAnswer().answerId">
             Score
@@ -73,7 +70,6 @@ import { CustomValidators } from '@shared/validators/custom-validators';
           </qn-field-error>
         </div>
 
-        <!-- Feedback -->
         <div class="field-group">
           <label class="field-label" [for]="'feedback-' + essayAnswer().answerId">
             Feedback
@@ -101,7 +97,6 @@ import { CustomValidators } from '@shared/validators/custom-validators';
           </div>
         </div>
 
-        <!-- Actions row -->
         <div class="form-actions">
           @if (saved) {
             <div class="saved-badge">

@@ -38,7 +38,6 @@ async function createQuizViaUI(
 
   await createResponsePromise;
 
-  // Logout / Clear session
   await page.evaluate(() => localStorage.clear());
   await page.goto('/auth/login');
 }
@@ -80,7 +79,6 @@ test.describe('Quiz Attempt E2E & Gradual Submissions (Real Backend)', () => {
     await quizAttemptPage.startQuiz(quizTitle);
     await expect(quizAttemptPage.headerTitle).toContainText(quizTitle);
 
-    // Answer and click "Save Answer" (gradual submission)
     await expect(quizAttemptPage.headerQuestionCount).toContainText('Question 0 of 1');
     await quizAttemptPage.answerCurrentQuestion('mcq');
 
@@ -106,7 +104,6 @@ test.describe('Quiz Attempt E2E & Gradual Submissions (Real Backend)', () => {
     await expect(quizAttemptPage.headerQuestionCount).toContainText('Question 0 of 2');
     await quizAttemptPage.answerCurrentQuestion('tf');
 
-    // Skip second question, just submit the quiz directly
     await quizAttemptPage.submitQuiz();
     await expect(quizAttemptPage.seeResultsButton).toBeVisible({ timeout: 20000 });
   });
@@ -127,7 +124,6 @@ test.describe('Quiz Attempt E2E & Gradual Submissions (Real Backend)', () => {
     await quizAttemptPage.clickQuizzesTab();
     await quizAttemptPage.startQuiz(quizTitle);
 
-    // Submit directly without answering (solve nothing)
     await expect(quizAttemptPage.headerQuestionCount).toContainText('Question 0 of 1');
     await quizAttemptPage.submitQuiz();
     await expect(quizAttemptPage.seeResultsButton).toBeVisible({ timeout: 20000 });
@@ -154,16 +150,13 @@ test.describe('Quiz Attempt E2E & Gradual Submissions (Real Backend)', () => {
     await expect(quizAttemptPage.headerQuestionCount).toContainText('Question 0 of 2');
     await quizAttemptPage.answerCurrentQuestion('mcq');
 
-    // Navigate back to quizzes list (Triggering CanDeactivate)
     await quizAttemptPage.clickQuizzesTab();
     const confirmModal = new ConfirmActionModalPage(page);
     await confirmModal.confirm('leave', 'I understand, leave');
 
-    // Now we are back in Quizzes tab. The button should be "Continue"
     await expect(page).toHaveURL('/student/quizzes');
     await quizAttemptPage.continueQuiz(quizTitle);
 
-    // Check we navigated back to attempt page and query param contains attemptId
     await expect(page).toHaveURL(new RegExp(`/student/quiz-attempt/`));
     await expect(page.url()).toContain('attemptId=');
 
@@ -204,10 +197,8 @@ test.describe('Quiz Attempt E2E & Gradual Submissions (Real Backend)', () => {
     const confirmModal = new ConfirmActionModalPage(page);
     await confirmModal.confirm('leave', 'I understand, leave');
 
-    // Try to navigate directly to the quiz attempt page without passing an attemptId
     await page.goto(`/student/quiz-attempt/${quizId}`);
 
-    // Verify it fails to start and shows the operation-failed component containing the error message
     await expect(quizAttemptPage.operationFailed).toBeVisible();
     await expect(quizAttemptPage.operationFailed).toContainText(/already has an attempt/i);
   });
@@ -215,7 +206,6 @@ test.describe('Quiz Attempt E2E & Gradual Submissions (Real Backend)', () => {
   test('Scenario 4 - Expiration and auto-submission on timeout', async ({ page }) => {
     const quizTitle = `Expiring Quiz ${Date.now()}`;
 
-    // Create a quiz with a 12-minute duration (starts now, ends in 12 minutes)
     await createQuizViaUI(
       page,
       quizTitle,
@@ -239,13 +229,8 @@ test.describe('Quiz Attempt E2E & Gradual Submissions (Real Backend)', () => {
 
     await expect(quizAttemptPage.headerTitle).toContainText(quizTitle);
 
-    // Install mock clock after the page is loaded and stable
     await page.clock.install();
-
-    // Fast forward by 12 minutes and 10 seconds to trigger expiration
     await page.clock.fastForward(730000);
-
-    // Verify that the submit PUT endpoint was triggered and the save button is disabled
     await expect(quizAttemptPage.saveAnswerButton).toBeDisabled();
   });
 });
